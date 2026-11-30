@@ -8871,5 +8871,34 @@
     },
     "recent_agents": "samples.hailoAgents.agents is limited to 256 recent status files; not a lifetime inventory",
     "history": "Operational events and retention unchanged. Live agent aggregate counters can change as agents retire."
+  },
+  "web_edge_policy": {
+    "response_headers": {
+      "X-Robots-Tag": "noindex, nofollow, noarchive, nosnippet, noimageindex"
+    },
+    "robots": {
+      "path": "/robots.txt",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "status": 200,
+      "body": "User-agent: *\nDisallow: /\n"
+    },
+    "known_crawler_requests": {
+      "status": 403,
+      "examples": [
+        "ClaudeBot",
+        "GPTBot",
+        "OAI-SearchBot",
+        "Codex"
+      ],
+      "note": "Known general-purpose crawler user agents are refused. This does not replace API authentication and authorization."
+    },
+    "source_and_sourcemap_paths": {
+      "status": 404
+    },
+    "mqtt_contract_changed": false,
+    "network_access": "Existing domain registration, source-IP allowlists and authentication checks still apply first. A network-restricted endpoint can reject the request before serving robots.txt or crawler response headers."
   }
 }
