@@ -8904,5 +8904,12 @@
         }
       }
     }
+  },
+  "google_browser_sign_in": {
+    "availability": "Where the Google sign-in option is enabled.",
+    "existing_accounts": "Use a verified Google account with the same email as your active EyeQ account. For custom email domains, Google must verify the matching Workspace domain.",
+    "permissions": "Signing in does not add site access, roles, API permissions or MQTT grants. Existing MFA requirements still apply.",
+    "new_customers": "Customer accounts require a site invitation. Google sign-in alone does not create customer access.",
+    "fallback": "Use your existing RadiusVision username and password if Google sign-in is unavailable. API bearer credentials and MQTT credentials are unchanged."
   }
 }
