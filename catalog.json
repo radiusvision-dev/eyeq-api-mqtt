@@ -8882,9 +8882,10 @@
       "remoteLastBackupAt": "Completion time of the selected completed backup.",
       "lastBackupJob.ok": "Whether the latest attempted backup succeeded.",
       "remoteLastBackupSummary.version": "Backup format: 1 (legacy) or 2 (generation).",
-      "remoteLastBackupSummary.generation": "Opaque generation identifier for format 2. Do not construct or modify storage paths from this value."
+      "remoteLastBackupSummary.generation": "Opaque generation identifier for format 2. Do not construct or modify storage paths from this value.",
+      "manifest[].restorePolicy": "When present: automatic, or manual-reconcile. Manual-reconcile items are backed up but not promoted by the restore command; administrator reconciliation is required."
     },
-    "restore": "POST /backup-api/restore restores the selected completed backup and may interrupt services. It is not a read-only validation command.",
+    "restore": "POST /backup-api/restore restores the selected completed backup and may interrupt services. It is not a read-only validation command. Items marked manual-reconcile remain untouched and are listed in the restore job warnings; completion does not mean those items were promoted.",
     "example": {
       "request": {
         "method": "GET",
