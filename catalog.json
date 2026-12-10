@@ -6717,6 +6717,244 @@
       "product_authentication": {
         "rdk9180p": "Appliance browser session with ai.train permission; CSRF required for POST and DELETE. Managed bearer access unavailable."
       }
+    },
+    {
+      "method": "GET",
+      "path": "/appliance-api/physical-access/legacy/inventory",
+      "mqtt": [],
+      "available": true,
+      "permission": "pacs.credentials.manage",
+      "actions": [],
+      "scope": "ai6:read",
+      "category": "Access Control",
+      "authentication": "Bearer token with legacy_admin and pin_admin delegation for the controller",
+      "name": "Read controller people and credentials",
+      "fields": [
+        "controller_id"
+      ],
+      "required_fields": [
+        "controller_id"
+      ],
+      "additional_permissions": [
+        "pacs.people.view"
+      ],
+      "request_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "controller_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "controller_id"
+        ]
+      },
+      "description": "people[].credentials[] and orphaned_credentials[].credential carry reference, revision, managed, enabled, factors, group_ids and shared_pin_references."
+    },
+    {
+      "method": "POST",
+      "path": "/appliance-api/physical-access/legacy/link",
+      "mqtt": [],
+      "available": true,
+      "permission": "pacs.credentials.manage",
+      "actions": [],
+      "scope": "ai6:control",
+      "category": "Access Control",
+      "authentication": "Bearer token with legacy_admin and pin_admin delegation for the controller",
+      "name": "Link a reviewed credential to an EyeQ person",
+      "fields": [
+        "controller_id",
+        "reference",
+        "revision",
+        "request_id",
+        "confirm",
+        "person_id"
+      ],
+      "required_fields": [
+        "controller_id",
+        "reference",
+        "revision",
+        "request_id",
+        "confirm",
+        "person_id"
+      ],
+      "additional_permissions": [
+        "pacs.people.view",
+        "pacs.people.manage"
+      ],
+      "request_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "controller_id": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "confirm": {
+            "const": true
+          },
+          "person_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "controller_id",
+          "reference",
+          "revision",
+          "request_id",
+          "confirm",
+          "person_id"
+        ]
+      },
+      "description": "status owner_confirmed records the attribution. Controller access stays as configured."
+    },
+    {
+      "method": "POST",
+      "path": "/appliance-api/physical-access/legacy/adopt",
+      "mqtt": [],
+      "available": true,
+      "permission": "pacs.access.grant",
+      "actions": [],
+      "scope": "ai6:control",
+      "category": "Access Control",
+      "authentication": "Bearer token with legacy_admin and pin_admin delegation for the controller",
+      "name": "Adopt a linked PIN into shared PIN management",
+      "fields": [
+        "controller_id",
+        "reference",
+        "revision",
+        "request_id",
+        "confirm",
+        "person_id",
+        "group_id",
+        "source_user_id"
+      ],
+      "required_fields": [
+        "controller_id",
+        "reference",
+        "revision",
+        "request_id",
+        "confirm",
+        "person_id",
+        "group_id",
+        "source_user_id"
+      ],
+      "additional_permissions": [
+        "pacs.people.view",
+        "pacs.people.manage",
+        "pacs.credentials.manage"
+      ],
+      "request_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "controller_id": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "confirm": {
+            "const": true
+          },
+          "person_id": {
+            "type": "string"
+          },
+          "group_id": {
+            "type": "string"
+          },
+          "source_user_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "controller_id",
+          "reference",
+          "revision",
+          "request_id",
+          "confirm",
+          "person_id",
+          "group_id",
+          "source_user_id"
+        ]
+      },
+      "description": "Returns assignment_id, credential_id, status and per-controller targets. Requires an enabled unique PIN, verified customer identity and an existing group matching the current controller policy."
+    },
+    {
+      "method": "POST",
+      "path": "/appliance-api/physical-access/legacy/revoke",
+      "mqtt": [],
+      "available": true,
+      "permission": "pacs.credentials.manage",
+      "actions": [],
+      "scope": "ai6:control",
+      "category": "Access Control",
+      "authentication": "Bearer token with legacy_admin and pin_admin delegation for the controller",
+      "name": "Revoke one reviewed legacy credential",
+      "fields": [
+        "controller_id",
+        "reference",
+        "revision",
+        "request_id",
+        "confirm"
+      ],
+      "required_fields": [
+        "controller_id",
+        "reference",
+        "revision",
+        "request_id",
+        "confirm"
+      ],
+      "additional_permissions": [
+        "pacs.people.view"
+      ],
+      "request_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "controller_id": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "confirm": {
+            "const": true
+          }
+        },
+        "required": [
+          "controller_id",
+          "reference",
+          "revision",
+          "request_id",
+          "confirm"
+        ]
+      },
+      "description": "A verified result confirms controller readback. All factors on this one record are removed. Other credentials sharing its PIN remain active."
     }
   ],
   "mqtt_operations": {
